@@ -1,0 +1,65 @@
+# AppForge run configuration template.
+# Copy to $PROJECT_ROOT/appforge/forge.yaml per run.
+# The harness (state.mjs) reads this at `route`/`init` and fails closed on any
+# validation error. Schema and validation rules: references/forge-config.md
+
+run:
+  objective: ""
+  route: LOOP
+  preset: one-shot-app
+
+roles:
+  planner:
+    agent: main
+    model: openai/gpt-5.6-sol
+  frontend:
+    agent: takumi
+    model: openai/gpt-5.6-sol
+  backend:
+    agent: takumi
+    model: openai/gpt-5.6-sol
+  reviewer:
+    agent: satoru
+    model: anthropic/claude-opus-5
+  assets:
+    agent: takumi
+    model: gpt-image-1
+    enabled: true
+
+intake:
+  inspiration_screenshots: ask
+
+review:
+  policy: reviewer-owned-black-box
+  depth: full
+  rubric:
+    axes: [functionality, design, originality, security, craft, ux-copy]
+    scale: 5
+    green_mean: 4.0
+    axis_floor: 4
+    functionality_floor: 4
+    design_floor: 4
+    originality_floor: 4
+    craft_floor: 4
+    ux_copy_floor: 4
+    security_floor: 4
+
+caps:
+  max_attempts: 2
+  max_reds: 2
+  max_runner_failures: 2
+
+budget:
+  mode: ai_selected
+  tokens: 2500000
+  weekly_cap: null
+
+delivery:
+  # The AppForge compatibility policy pins this lane to Expo SDK 54.
+  # Scaffold with expo-template-blank-typescript@sdk-54.
+  artifact: expo-go-store
+  platform: android
+
+notifications:
+  channel: telegram
+  mode: simple

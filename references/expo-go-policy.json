@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "acceptanceClient": "android-store-expo-go",
+  "channel": "expo-go-store",
+  "platform": "android",
+  "expoSdkMajor": 54,
+  "templatePackage": "expo-template-blank-typescript",
+  "templateTag": "sdk-54",
+  "changeRule": "Change only through a reviewed skill update after the exact handset client successfully opens a preview on the proposed SDK."
+}

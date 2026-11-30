@@ -1,0 +1,4 @@
+interface:
+  display_name: "AppForge Workflow"
+  short_description: "Fast fixes, phone handoffs, or fresh-app review"
+  default_prompt: "Use $app-forge-workflow to route this mobile app request. Default small existing-app work to FAST. In LOOP, require an independent protocol-v2 rendered UI GREEN for the exact candidate before any device charter, emulator, physical-device work, or handoff. For any final handoff, confirm the Expo manifest and bundle are live and include the URL."
